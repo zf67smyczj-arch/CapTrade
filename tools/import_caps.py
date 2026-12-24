@@ -70,20 +70,38 @@ def fit_one(gx,gy,p,pitch):
     rout=min(rout,pitch*.57)
     return np.array([*centers[k],rout,rr,ro,float(f[k])])
 
+def crop_geometry(im,x,y,r):
+    """Match the app's edge-aware source-space crop (v0.47 and later)."""
+    dist=np.array([x,im.width-x,y,im.height-y])
+    edge=dist<r+9
+    clearance=max(7,r*.13) if edge.any() else 3
+    D=r+clearance+5 if edge.any() else r+9
+    shift_x=(max(0,r+3-dist[0])-max(0,r+3-dist[1]))/2
+    shift_y=(max(0,r+3-dist[2])-max(0,r+3-dist[3]))/2
+    return edge,clearance,D,shift_x,shift_y
+
 def preview(im,found,start,path):
     out=Image.new('RGB',(1000,((len(found)+9)//10)*110),'#ebedf0')
     d=ImageDraw.Draw(out)
     for i,(x,y,r) in enumerate(found):
-        D=r+9
-        sq=im.transform((96,96),Image.Transform.EXTENT,(x-D,y-D,x+D,y+D),Image.Resampling.BICUBIC)
+        edge,clearance,D,shift_x,shift_y=crop_geometry(im,x,y,r)
+        sq=im.transform((96,96),Image.Transform.EXTENT,
+                        (x+shift_x-D,y+shift_y-D,x+shift_x+D,y+shift_y+D),
+                        Image.Resampling.BICUBIC)
         coord=(np.arange(96)+.5-48)*D/48
-        xx,yy=np.meshgrid(coord,coord)
-        ma=np.where((xx**2+yy**2)<=(r+3)**2,255,0).astype(np.uint8)
+        xx,yy=np.meshgrid(coord+shift_x,coord+shift_y)
+        distance=np.hypot(xx,yy);safe=np.maximum(distance,1e-8)
+        outwards=np.maximum.reduce([np.zeros_like(xx),-xx/safe if edge[0] else np.zeros_like(xx),
+                    xx/safe if edge[1] else np.zeros_like(xx),
+                    -yy/safe if edge[2] else np.zeros_like(xx),
+                    yy/safe if edge[3] else np.zeros_like(xx)])
+        R=r+3+(clearance-3)*np.sqrt(outwards)
+        ma=np.where(distance<=R,255,0).astype(np.uint8)
         ma[(xx+x<0)|(xx+x>=im.width)|(yy+y<0)|(yy+y>=im.height)]=0
         for nx,ny,nr in found:
             dx,dy=nx-x,ny-y
             ds=np.hypot(dx,dy)
-            if 1<ds<2*D+20:
+            if 1<ds<2*(r+16)+20:
                 boundary=max((ds+r-nr)/2+1,min(r+3,ds-.8*nr))
                 ma[(xx*dx+yy*dy)>boundary*ds]=0
         X=i%10*100+2;Y=i//10*110
