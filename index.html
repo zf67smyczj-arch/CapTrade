@@ -26,6 +26,7 @@ main{max-width:920px;margin:auto;padding:12px}.info{display:flex;justify-content
 .partner-note{font-size:12px;color:#4b5563;margin:7px 0 0;line-height:1.35}
 .card.excluded .thumb{background:#000}.card.excluded .thumb canvas{visibility:hidden}
 .card.excluded .num,.card.excluded .boardname{color:#6b7280}
+.grid.swipe-enabled{touch-action:pan-y;user-select:none;-webkit-user-select:none}.boardstage{touch-action:pan-y}.boardstage.zoomed{touch-action:none}.boardstage.swipe-enabled{user-select:none;-webkit-user-select:none}
 .excludedOverlay{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#000;pointer-events:none}
 .incoming-banner{max-width:920px;margin:10px auto 0;padding:0 12px}
 .incoming-banner button{width:100%;border:0;border-radius:10px;background:#dbeafe;color:#1e40af;padding:12px;font-weight:800}
@@ -35,7 +36,7 @@ main{max-width:920px;margin:auto;padding:12px}.info{display:flex;justify-content
 .tradeitem[role=button]{cursor:pointer}
 .share-link{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:16px}
 </style></head><body>
-<header><div class="top"><div class="brand"><img class="logo" src="captrade-logo.png?v=41"><div><div><span class="title">CapTrade</span><span class="ver">v0.49</span></div><div class="sub">Kronkorkensammler-HH@gmx.de</div></div></div><div class="actions"><button id="tradeBtnTop">Tausch (0)</button><button id="shareBtn">Teilen</button><button id="helpBtn">?</button></div></div><input id="search" placeholder="Nr., Brett oder Kategorie suchen"></header>
+<header><div class="top"><div class="brand"><img class="logo" src="captrade-logo.png?v=41"><div><div><span class="title">CapTrade</span><span class="ver">v0.50</span></div><div class="sub">Kronkorkensammler-HH@gmx.de</div></div></div><div class="actions"><button id="tradeBtnTop">Tausch (0)</button><button id="shareBtn">Teilen</button><button id="helpBtn">?</button></div></div><input id="search" placeholder="Nr., Brett oder Kategorie suchen"></header>
 <div class="nav"><button id="listTab" class="on">Liste</button><button id="boardTab">Brett</button></div>
 <div class="mode" id="modeBar"><span>Auswahl:</span><button id="normalBtn" class="on">Normal</button><button id="simpleBtn">Einfach</button><button id="excludeBtn">Aussortieren</button></div>
 <div id="partnerBar" class="partnerbar" hidden><div id="partnerTools" class="partner-tools"><span class="partner-count" id="remainingCount"></span><button id="wantedOnlyBtn">Nur gewünschte anzeigen</button><button id="resetExcludeBtn">Zurücksetzen</button></div><p id="partnerNote" class="partner-note"></p></div><div id="incomingBanner" class="incoming-banner" hidden><button id="openIncomingBtn"></button></div>
@@ -43,7 +44,7 @@ main{max-width:920px;margin:auto;padding:12px}.info{display:flex;justify-content
 <section id="boardView"><div class="info"><span>Brettansicht</span><span id="boardName"></span></div><div class="boardpicker"><button id="prevBoard">‹</button><select id="boardSelect"></select><button id="nextBoard">›</button></div><div class="boardviewport"><div id="boardStage" class="boardstage"><img id="boardImage"></div></div></section></main>
 <div id="detailModal" class="modal"><div class="box"><button class="close" id="detailClose">×</button><h2 id="detailTitle"></h2><div id="detailBoard"></div><div id="detailPic" class="detailpic"></div><button id="toggleTrade" class="wide blue"></button><div id="detailNav" class="detailnav"><button id="prevCap">‹ Zurück</button><button id="nextCap">Weiter ›</button></div></div></div>
 <div id="tradeModal" class="modal"><div class="box"><button class="close" id="tradeClose">×</button><h2 id="tradeTitle">Meine Tausch-Auswahl</h2><div id="tradeContent"></div></div></div>
-<div id="verifyModal" class="modal"><div class="box"><button class="close" id="verifyClose">×</button><h2 id="verifyTitle">Bestand prüfen</h2><div id="verifyContent"></div></div></div><div id="helpModal" class="modal"><div class="box guide"><button class="close" id="helpClose">×</button><h2>Kurzanleitung</h2><div id="partnerHelp" hidden><h3>Normal und Einfach</h3><p>Tippe auf die Kronkorken, die du möchtest. Im normalen Modus öffnest du erst die Vorschau, im einfachen Modus wählst du direkt aus.</p><h3>Aussortieren</h3><p>Am Anfang sind alle verfügbaren Kronkorken gewünscht. Tippe auf die, die du nicht möchtest: Sie werden schwarz. Noch einmal antippen macht sie wieder sichtbar. Mit „Nur gewünschte anzeigen“ siehst du die verbleibenden Kronkorken. Teile anschließend deine Wunschliste mit dem Sammler. Deine Auswahl verändert seinen Bestand nicht.</p><div class="classic"><b>Lieber klassisch?</b><br>Mach einen Screenshot vom Brett und kreise die gewünschten Kronkorken ein.</div></div><div id="ownerHelp"><h3>Normaler Modus</h3><p>Kronkorken antippen, ansehen und mit <b>„Zum Tausch hinzufügen“</b> auswählen. Auf dem Brett kannst du mit Zurück/Weiter durchblättern.</p><h3>Einfacher Modus</h3><p>Einmal antippen = auswählen. Nochmal antippen = entfernen. Funktioniert in Liste und Brett.</p><h3>Aussortieren</h3><p>Alle verfügbaren Kronkorken sind zunächst ausgewählt. Tippe auf die, die du nicht möchtest: Sie werden vorübergehend schwarz. Nochmal antippen zeigt sie wieder. Mit „Nur gewünschte anzeigen“ siehst du die verbleibende Auswahl. Dein Bestand bleibt unverändert. Nach einem abgeschlossenen Tausch kehrst du zur normalen Bestandsansicht zurück.</p><h3>Bestand prüfen</h3><p>Wenn deine Tauschliste zurückkommt, gehst du jeden ausgewählten Kronkorken einzeln durch. „Noch vorhanden“ lässt ihn in deiner Sammlung; „Letzter“ markiert ihn nach deiner Abschlussbestätigung als weggetauscht.</p><h3>Tauschliste</h3><p>Mit <b>Teilen</b> verschickst du den Tauschpartner-Link mit deinem aktuellen Bestand. Öffne seinen Rücklink, um die Wunschliste zu prüfen. Unter <b>Tausch</b> findest du weiterhin auch deine eigene Auswahl.</p><div class="classic"><b>Lieber klassisch?</b><br>Mach einfach einen Screenshot vom Brett, kreise deine gewünschten Kronkorken ein und schick mir das Bild.</div></div></div></div><div id="shareModal" class="modal"><div class="box"><button class="close" id="shareClose">×</button><h2>Link teilen</h2><p id="shareHint"></p><input class="share-link" id="shareLink" readonly aria-label="Link"><button class="wide blue" id="copyLinkBtn">Link kopieren</button></div></div>
+<div id="verifyModal" class="modal"><div class="box"><button class="close" id="verifyClose">×</button><h2 id="verifyTitle">Bestand prüfen</h2><div id="verifyContent"></div></div></div><div id="helpModal" class="modal"><div class="box guide"><button class="close" id="helpClose">×</button><h2>Kurzanleitung</h2><div id="partnerHelp" hidden><h3>Normal und Einfach</h3><p>Tippe auf die Kronkorken, die du möchtest. Im normalen Modus öffnest du erst die Vorschau, im einfachen Modus wählst du direkt aus.</p><h3>Aussortieren</h3><p>Am Anfang sind alle verfügbaren Kronkorken gewünscht. Tippe auf die, die du nicht möchtest, oder wische seitlich über eine Reihe: Sie werden schwarz. Beginne auf einem schwarzen Kronkorken, um mehrere wieder einzublenden. Senkrechtes Wischen scrollt. Noch einmal antippen macht sie wieder sichtbar. Mit „Nur gewünschte anzeigen“ siehst du die verbleibenden Kronkorken. Teile anschließend deine Wunschliste mit dem Sammler. Deine Auswahl verändert seinen Bestand nicht.</p><div class="classic"><b>Lieber klassisch?</b><br>Mach einen Screenshot vom Brett und kreise die gewünschten Kronkorken ein.</div></div><div id="ownerHelp"><h3>Normaler Modus</h3><p>Kronkorken antippen, ansehen und mit <b>„Zum Tausch hinzufügen“</b> auswählen. Auf dem Brett kannst du mit Zurück/Weiter durchblättern.</p><h3>Einfacher Modus</h3><p>Einmal antippen = auswählen. Nochmal antippen = entfernen. Funktioniert in Liste und Brett.</p><h3>Aussortieren</h3><p>Alle verfügbaren Kronkorken sind zunächst ausgewählt. Tippe auf die, die du nicht möchtest, oder wische seitlich über eine Reihe: Sie werden vorübergehend schwarz. Beginne auf Schwarz, um mehrere wieder einzublenden. Senkrechtes Wischen scrollt. Nochmal antippen zeigt sie wieder. Mit „Nur gewünschte anzeigen“ siehst du die verbleibende Auswahl. Dein Bestand bleibt unverändert. Nach einem abgeschlossenen Tausch kehrst du zur normalen Bestandsansicht zurück.</p><h3>Bestand prüfen</h3><p>Wenn deine Tauschliste zurückkommt, gehst du jeden ausgewählten Kronkorken einzeln durch. „Noch vorhanden“ lässt ihn in deiner Sammlung; „Letzter“ markiert ihn nach deiner Abschlussbestätigung als weggetauscht.</p><h3>Tauschliste</h3><p>Mit <b>Teilen</b> verschickst du den Tauschpartner-Link mit deinem aktuellen Bestand. Öffne seinen Rücklink, um die Wunschliste zu prüfen. Unter <b>Tausch</b> findest du weiterhin auch deine eigene Auswahl.</p><div class="classic"><b>Lieber klassisch?</b><br>Mach einfach einen Screenshot vom Brett, kreise deine gewünschten Kronkorken ein und schick mir das Bild.</div></div></div></div><div id="shareModal" class="modal"><div class="box"><button class="close" id="shareClose">×</button><h2>Link teilen</h2><p id="shareHint"></p><input class="share-link" id="shareLink" readonly aria-label="Link"><button class="wide blue" id="copyLinkBtn">Link kopieren</button></div></div>
 <script>
 const $=id=>document.getElementById(id);
 const BOARDS={"G":{"name":"Gemischt - Brett G","image":"IMG_7216.jpeg","width":1094,"height":1536,"rows":[[[44,49],[159,58],[262,51],[365,57],[469,55],[575,55],[679,59],[777,55],[869,71]],[[52,165],[158,165],[266,160],[369,161],[474,158],[583,162],[680,163],[791,160],[892,157],[991,158]],[[50,267],[161,273],[274,263],[376,267],[479,257],[586,257],[686,265],[794,270],[892,259],[999,259]],[[48,377],[154,376],[272,367],[380,371],[484,365],[587,365],[691,367],[793,368],[900,362],[1003,371]],[[52,475],[159,480],[267,479],[377,474],[483,474],[592,473],[692,473],[795,472],[895,478],[995,468]],[[53,583],[159,594],[263,575],[379,587],[493,585],[600,578],[708,577],[806,572],[909,567],[1002,581]],[[42,698],[160,696],[269,693],[387,689],[494,685],[602,688],[711,694],[818,677],[928,684],[1020,676]],[[48,799],[170,793],[272,806],[382,795],[490,797],[589,798],[724,789],[805,794],[923,789],[1021,784]],[[70,905],[160,906],[276,920],[387,901],[499,901],[604,891],[709,892],[820,888],[921,891],[1024,872]],[[45,1023],[173,1008],[256,1009],[397,1020],[495,1009],[603,1010],[706,1009],[814,993],[925,996],[1024,979]],[[66,1119],[162,1122],[280,1118],[384,1126],[492,1124],[604,1120],[711,1124],[818,1097],[928,1109],[1044,1108]],[[91,1249],[151,1238],[263,1245],[376,1229],[484,1242],[586,1226],[709,1230],[823,1221],[927,1212],[1034,1223]],[[42,1355],[156,1367],[266,1349],[379,1361],[490,1349],[604,1340],[709,1341],[812,1337],[929,1329],[1040,1326]],[[55,1472],[163,1468],[273,1474],[382,1477],[488,1475],[607,1464],[729,1451],[824,1454],[934,1444],[1036,1440]]]},"I":{"name":"Deutschland - Brett I","image":"IMG_7217.jpeg","width":1098,"height":1536,"rows":[[[76,46],[180,47],[286,54],[397,56],[493,54],[599,46],[701,49],[800,56],[906,65]],[[74,151],[185,151],[295,158],[389,153],[491,148],[598,157],[702,173],[807,159],[909,161],[1012,167]],[[77,253],[212,286],[290,254],[401,255],[501,258],[598,263],[705,261],[807,254],[909,265],[997,277]],[[74,353],[184,356],[291,359],[404,359],[505,361],[614,353],[720,365],[823,362],[910,369],[1014,367]],[[85,463],[181,473],[288,457],[376,470],[512,463],[617,453],[720,461],[821,462],[929,471],[1023,478]],[[77,559],[183,565],[295,567],[402,570],[517,570],[619,557],[722,564],[827,566],[927,570],[1024,568]],[[66,664],[181,661],[291,662],[404,674],[515,671],[618,669],[720,673],[832,676],[934,674],[1026,671]],[[62,776],[183,767],[298,770],[404,774],[508,782],[610,778],[725,767],[825,780],[936,778],[1036,767]],[[61,888],[172,887],[278,872],[395,881],[496,885],[609,889],[713,877],[826,892],[946,890],[1036,889]],[[58,980],[160,997],[280,985],[390,981],[493,988],[605,991],[717,994],[828,997],[936,992],[1044,991]],[[58,1111],[197,1098],[278,1104],[377,1090],[494,1102],[604,1089],[717,1097],[824,1104],[927,1104],[1028,1097]],[[53,1223],[165,1210],[273,1209],[414,1203],[491,1214],[606,1207],[705,1213],[817,1215],[918,1200],[1032,1221]],[[40,1331],[159,1332],[277,1315],[381,1315],[489,1327],[594,1306],[703,1320],[812,1322],[914,1326],[1046,1333]],[[52,1446],[162,1452],[272,1452],[392,1432],[497,1433],[597,1422],[717,1428],[847,1431],[933,1441],[1039,1446]]]},"B":{"name":"Gemischt - Brett B","image":"IMG_7223.jpeg","width":1158,"height":1536,"rows":[[[103,52],[208,59],[319,52],[418,50],[511,44],[617,43],[727,43],[824,35],[929,39]],[[97,148],[202,146],[304,153],[404,145],[512,145],[615,143],[731,152],[825,140],[941,134],[1052,146]],[[90,251],[186,247],[309,247],[394,253],[510,245],[615,236],[720,241],[829,240],[941,237],[1060,243]],[[91,355],[206,353],[295,346],[409,352],[507,350],[621,343],[731,345],[826,345],[948,349],[1061,344]],[[87,455],[211,456],[297,454],[407,456],[519,450],[631,450],[739,443],[830,462],[948,451],[1048,462]],[[82,570],[206,562],[297,555],[409,562],[519,557],[632,563],[737,565],[849,559],[959,558],[1074,559]],[[80,664],[200,674],[302,662],[402,677],[518,658],[639,669],[746,663],[859,673],[974,668],[1083,673]],[[85,768],[204,770],[291,766],[400,776],[514,774],[633,775],[747,776],[853,790],[974,778],[1084,781]],[[72,879],[178,884],[304,883],[410,887],[524,876],[633,883],[754,884],[864,887],[975,897],[1088,896]],[[71,995],[185,1000],[302,991],[408,1006],[532,991],[637,996],[759,998],[856,1013],[976,1014],[1094,1001]],[[58,1101],[185,1103],[292,1108],[408,1116],[530,1117],[641,1100],[740,1111],[867,1121],[986,1120],[1097,1137]],[[49,1223],[186,1221],[292,1218],[407,1227],[533,1224],[646,1224],[745,1218],[865,1228],[981,1240],[1111,1260]],[[43,1340],[149,1345],[270,1345],[386,1357],[513,1350],[631,1356],[744,1360],[859,1360],[983,1368],[1104,1377]],[[52,1456],[158,1473],[282,1483],[398,1482],[513,1479],[626,1468],[742,1473],[872,1485],[982,1486],[1100,1493]]]},"H":{"name":"Gemischt - Brett H","image":"IMG_7224.jpeg","width":1154,"height":1536,"rows":[[[126,50],[239,55],[344,50],[431,44],[540,35],[634,48],[751,29],[858,32],[964,33]],[[131,136],[229,129],[347,146],[436,136],[544,135],[645,137],[750,136],[847,147],[954,134],[1080,138]],[[129,239],[231,246],[336,235],[434,228],[540,233],[648,240],[739,245],[861,238],[973,233],[1089,243]],[[125,338],[227,341],[331,333],[441,336],[544,332],[647,351],[747,346],[869,338],[970,342],[1097,338]],[[123,452],[235,443],[326,439],[435,443],[544,440],[655,443],[764,438],[863,450],[977,443],[1094,450]],[[126,549],[216,541],[323,544],[433,550],[541,552],[652,542],[763,550],[876,546],[980,550],[1085,563]],[[106,651],[216,647],[317,658],[427,648],[543,658],[651,645],[763,655],[860,664],[977,654],[1093,664]],[[95,758],[206,755],[312,757],[422,757],[539,765],[651,764],[760,761],[879,768],[989,775],[1100,774]],[[91,863],[193,863],[318,867],[421,857],[530,868],[648,869],[763,873],[879,881],[971,891],[1103,893]],[[82,983],[208,964],[304,979],[434,969],[529,987],[634,981],[757,992],[868,993],[981,1011],[1105,1020]],[[79,1093],[191,1096],[307,1095],[424,1093],[541,1089],[647,1086],[757,1104],[869,1123],[974,1122],[1105,1134]],[[70,1210],[179,1195],[294,1209],[404,1204],[521,1212],[628,1213],[748,1224],[869,1227],[982,1246],[1103,1254]],[[56,1322],[171,1329],[283,1331],[402,1340],[531,1350],[644,1346],[756,1353],[874,1354],[992,1372],[1108,1383]],[[53,1432],[160,1443],[280,1450],[391,1464],[516,1462],[638,1469],[760,1484],[864,1472],[979,1493],[1105,1509]]]}}, ORDER=["B", "G", "H", "I"];
@@ -111,11 +112,12 @@ function changeSelection(c){if(!c||isTraded(c))return;
 }
 function syncPartnerControls(){
  $("partnerBar").hidden=!inverse();
+ $("grid").classList.toggle("swipe-enabled",inverse());$("boardStage").classList.toggle("swipe-enabled",inverse());
  for(const [id,value] of [["normalBtn","normal"],["simpleBtn","simple"],["excludeBtn","exclude"]]){
   $(id).classList.toggle("on",mode===value);$(id).setAttribute("aria-pressed",String(mode===value))
  }
  $("wantedOnlyBtn").classList.toggle("on",wantedOnly);$("wantedOnlyBtn").textContent=wantedOnly?"Alle anzeigen":"Nur gewünschte anzeigen";
- $("partnerNote").textContent="Antippen = aussortieren (schwarz). Nochmal antippen = wieder anzeigen. "+(isPartner?"":"Dein Bestand bleibt unverändert.");
+ $("partnerNote").textContent="Antippen oder seitlich über eine Reihe wischen. Auf Schwarz beginnen = wieder anzeigen. "+(isPartner?"":"Dein Bestand bleibt unverändert.");
 }
 // Photo-space crop parameters are individually fitted to each crown cap.
 // The extra margin preserves its serrated rim; nearby caps are clipped by
@@ -235,9 +237,13 @@ $("toggleTrade").onclick=()=>{
  changeSelection(currentCap);
  if(origin==="list"){closeDetail();showList()}else if(origin==="trade"){closeDetail()}else openDetail(currentCap,origin)
 };
+function boardCircle(c,cls){
+ const b=BOARDS[c.board],a=document.createElement("div");a.className=cls;a.dataset.cap=c.number;
+ a.style.left=c.x/b.width*100+"%";a.style.top=c.y/b.height*100+"%";a.style.width=2*c.radius/b.width*100+"%";$("boardStage").append(a);
+}
 function renderOverlays(){
  let st=$("boardStage");st.querySelectorAll(".hot,.check,.gone,.excludedOverlay").forEach(x=>x.remove());let b=BOARDS[currentBoard];
- function circle(c,cls){let a=document.createElement("div");a.className=cls;a.style.left=c.x/b.width*100+"%";a.style.top=c.y/b.height*100+"%";a.style.width=2*c.radius/b.width*100+"%";st.append(a)}
+ const circle=boardCircle;
  caps.filter(c=>c.board===currentBoard).forEach(c=>{
   if(isTraded(c)){circle(c,"gone");return}
   let h=document.createElement("button");h.type="button";h.className="hot";h.dataset.cap=c.number;
@@ -249,8 +255,119 @@ function renderOverlays(){
 function setBoard(id){currentBoard=id;scale=1;tx=ty=0;applyTransform();let b=BOARDS[id];$("boardImage").src=b.image+"?v=42";$("boardName").textContent=b.name;$("boardSelect").value=id;renderOverlays()}
 function showList(){$("listView").style.display="block";$("boardView").classList.remove("active");$("listTab").classList.add("on");$("boardTab").classList.remove("on")}
 function showBoard(){$("listView").style.display="none";$("boardView").classList.add("active");$("boardTab").classList.add("on");$("listTab").classList.remove("on");setBoard(currentBoard)}
-function applyTransform(){$("boardStage").style.transform=`translate(${tx}px,${ty}px) scale(${scale})`}
-function setupGestures(){let v=$("boardStage");v.addEventListener("touchstart",e=>{if(e.touches.length===2){let a=e.touches[0],b=e.touches[1];v._dist=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);v._scale=scale;e.preventDefault()}else if(scale>1&&e.touches.length===1){drag=true;sx=e.touches[0].clientX;sy=e.touches[0].clientY;bx=tx;by=ty;e.preventDefault()}},{passive:false});v.addEventListener("touchmove",e=>{if(e.touches.length===2){let a=e.touches[0],b=e.touches[1],d=Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);scale=Math.max(1,Math.min(4,v._scale*d/v._dist));applyTransform();e.preventDefault()}else if(drag&&scale>1){tx=bx+e.touches[0].clientX-sx;ty=by+e.touches[0].clientY-sy;applyTransform();e.preventDefault()}},{passive:false});v.addEventListener("touchend",()=>drag=false)}
+function applyTransform(){
+ const stage=$("boardStage");
+ stage.style.transform=`translate(${tx}px,${ty}px) scale(${scale})`;
+ stage.classList.toggle("zoomed",scale>1);
+}
+// One sweep has a fixed intent (exclude or restore). Do not toggle a cap
+// twice when a finger reverses direction, and do not move filtered cards
+// or replace the touch-start element before the gesture has finished.
+function newSweep(c,x,y){return c?{start:c,x,y,lastX:x,lastY:y,black:!excluded.has(c.number),seen:new Set(),changed:false}:null}
+function applySweepCap(s,c){
+ if(!c||isTraded(c)||s.seen.has(c.number))return;
+ s.seen.add(c.number);
+ if(excluded.has(c.number)===s.black)return;
+ if(s.black)excluded.add(c.number);else excluded.delete(c.number);
+ s.changed=true;
+ const el=$("grid").querySelector('[data-cap="'+c.number+'"]');
+ if(el)paintCardState(el,c);
+ if(c.board===currentBoard){
+  const stage=$("boardStage"),h=stage.querySelector('.hot[data-cap="'+c.number+'"]'),old=stage.querySelector('.excludedOverlay[data-cap="'+c.number+'"]');
+  if(h)h.setAttribute("aria-pressed",String(s.black));
+  if(s.black&&!old)boardCircle(c,"excludedOverlay");else if(!s.black&&old)old.remove();
+ }
+}
+function sweepTo(s,x,y,hit){
+ // Interpolate between touch events so even a fast swipe catches every
+ // cap it crosses. A 4px step also catches small unzoomed board hotspots.
+ applySweepCap(s,s.start);
+ const dx=x-s.lastX,dy=y-s.lastY,steps=Math.max(1,Math.ceil(Math.hypot(dx,dy)/4));
+ for(let i=1;i<=steps;i++)applySweepCap(s,hit(s.lastX+dx*i/steps,s.lastY+dy*i/steps));
+ s.lastX=x;s.lastY=y;updateCount();
+}
+function finishSweep(s){
+ if(!s||!s.changed)return;
+ saveDraft();if(wantedOnly)renderList();updateCount();
+}
+function sweepDirection(dx,dy){
+ if(Math.hypot(dx,dy)<9)return "pending";
+ return Math.abs(dx)>Math.abs(dy)*1.2?"swipe":"vertical";
+}
+function setupGestures(){
+ function setupSurface(root,board){
+  let active=null,phase="idle",sweep=null,suppressUntil=0,zoom=null;
+  const hit=(x,y)=>{
+   const el=document.elementFromPoint(x,y),target=el?.closest(board?".hot[data-cap]":".card[data-cap]");
+   return target&&root.contains(target)?capByNumber.get(Number(target.dataset.cap)):null;
+  };
+  const cancelDefault=e=>{if(e.cancelable)e.preventDefault()};
+  function begin(x,y,kind){
+   active={x,y,kind,tx,ty};phase="pending";suppressUntil=0;
+   sweep=inverse()?newSweep(hit(x,y),x,y):null;
+  }
+  function advance(x,y,e){
+   if(!active)return;
+   const dx=x-active.x,dy=y-active.y;
+   if(phase==="pending"){
+    const d=sweepDirection(dx,dy);
+    if(d==="pending")return;
+    if(sweep&&d==="swipe")phase="swipe";
+    else if(board&&scale>1&&active.kind==="touch")phase="pan";
+    else phase="scroll";
+   }
+   if(phase==="swipe"){
+    cancelDefault(e);sweepTo(sweep,x,y,hit);
+   }else if(phase==="pan"){
+    cancelDefault(e);tx=active.tx+dx;ty=active.ty+dy;applyTransform();
+   }
+  }
+  function end(e,force=false){
+   const handled=phase==="swipe"||phase==="pan"||phase==="pinch";
+   if(phase==="swipe")finishSweep(sweep);
+   if(handled){suppressUntil=Date.now()+500;if(e&&!force)cancelDefault(e)}
+   active=null;sweep=null;phase="idle";zoom=null;
+  }
+  function startPinch(e){
+   if(phase==="swipe")finishSweep(sweep);
+   const a=e.touches[0],b=e.touches[1],rect=root.getBoundingClientRect(),mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2;
+   zoom={distance:Math.max(1,Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)),scale,
+    baseX:rect.left-tx,baseY:rect.top-ty,anchorX:(mx-rect.left)/scale,anchorY:(my-rect.top)/scale};
+   active=null;sweep=null;phase="pinch";cancelDefault(e);
+  }
+  root.addEventListener("touchstart",e=>{
+   if(e.touches.length>=2){if(board)startPinch(e);else end(e,true);return}
+   if(e.touches.length===1){const t=e.touches[0];begin(t.clientX,t.clientY,"touch")}
+  },{passive:false});
+  root.addEventListener("touchmove",e=>{
+   if(board&&e.touches.length>=2){
+    if(phase!=="pinch"||!zoom)startPinch(e);
+    const a=e.touches[0],b=e.touches[1],mx=(a.clientX+b.clientX)/2,my=(a.clientY+b.clientY)/2;
+    scale=Math.max(1,Math.min(4,zoom.scale*Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY)/zoom.distance));
+    if(scale===1){tx=ty=0}else{tx=mx-zoom.baseX-zoom.anchorX*scale;ty=my-zoom.baseY-zoom.anchorY*scale}
+    applyTransform();cancelDefault(e);return;
+   }
+   if(e.touches.length!==1||phase==="pinch")return;
+   const t=e.touches[0];advance(t.clientX,t.clientY,e);
+  },{passive:false});
+  root.addEventListener("touchend",e=>{
+   if(phase==="pinch"&&e.touches.length){cancelDefault(e);return}
+   if(!e.touches.length)end(e);
+  },{passive:false});
+  root.addEventListener("touchcancel",e=>end(e,true));
+  // Desktop users can hold the left mouse button and drag across a row.
+  root.addEventListener("mousedown",e=>{
+   if(e.button===0&&inverse())begin(e.clientX,e.clientY,"mouse");
+  });
+  document.addEventListener("mousemove",e=>{if(active?.kind==="mouse")advance(e.clientX,e.clientY,e)});
+  document.addEventListener("mouseup",e=>{if(active?.kind==="mouse")end(e)});
+  root.addEventListener("dragstart",e=>{if(inverse())cancelDefault(e)});
+  root.addEventListener("click",e=>{
+   if(e.detail!==0&&Date.now()<suppressUntil){cancelDefault(e);e.stopImmediatePropagation();suppressUntil=0}
+  },true);
+ }
+ setupSurface($("grid"),false);setupSurface($("boardStage"),true);
+}
 function action(text,fn,blue=false){let b=document.createElement("button");b.type="button";b.className="wide"+(blue?" blue":"");b.textContent=text;b.onclick=fn;return b}
 function renderTrade(){
  let c=$("tradeContent");c.innerHTML="";
@@ -327,7 +444,7 @@ function renderVerifySummary(){
  };c.append(finish);
 }
 function makeLink(kind,ids){
- const u=new URL(location.pathname,location.origin);u.searchParams.set("v","049");
+ const u=new URL(location.pathname,location.origin);u.searchParams.set("v","050");
  if(kind==="partner"){u.searchParams.set("partner","1");u.searchParams.set("offer",Date.now().toString(36)+Math.random().toString(36).slice(2,7));if(ids.length)u.searchParams.set("gone",encodeIds(ids))}
  else{u.searchParams.set("trade",encodeIds(ids));u.searchParams.set("request",Date.now().toString(36)+Math.random().toString(36).slice(2,7))}
  return u.href
