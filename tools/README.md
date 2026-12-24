@@ -1,4 +1,4 @@
-# CapTrade – Fotoimport (ab v0.46)
+# CapTrade – Fotoimport (ab v0.47)
 
 1. Originalfoto möglichst gerade von oben, mit etwas Platz an allen vier Seiten.
 2. Foto in EXIF-korrigierter Orientierung verwenden. Der Detektor normalisiert
@@ -27,3 +27,5 @@ Die App nutzt denselben Ausschnitt für Liste, Detailansicht und Tauschprüfung.
 Bildausschnitte werden aus dem Originalfoto berechnet. Das Tool erfindet keine
 fehlenden Ränder; bei sich überdeckenden oder am Foto abgeschnittenen Korken ist
 eine neue Aufnahme die beste Lösung.
+
+Randpositionen werden automatisch erkannt: In Richtung Fotokante erhält der Ausschnitt mehr Platz. Ist die Aufnahme selbst zu knapp, wird der vorhandene Bildbereich mittig dargestellt; fehlende Teile werden nicht ergänzt. Die Vorschau verwendet diese gleiche Geometrie.
