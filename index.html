@@ -7,14 +7,14 @@ header{position:sticky;top:0;z-index:40;background:#111827;color:#fff;padding:12
 .nav{position:sticky;top:174px;z-index:35;background:#fff;padding:8px 12px;border-bottom:1px solid #ddd;display:grid;grid-template-columns:1fr 1fr;gap:8px}.nav button{border:0;border-radius:10px;padding:11px;font-weight:900}.nav .on{background:#111827;color:#fff}
 .mode{display:flex;justify-content:center;align-items:center;gap:7px;padding:8px;background:#fff}.mode button{border:0;border-radius:8px;padding:7px 10px;font-weight:800}.mode .on{background:#111827;color:#fff}
 main{max-width:920px;margin:auto;padding:12px}.info{display:flex;justify-content:space-between;color:#6b7280;font-size:13px;margin:4px 0 10px}
-.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.tradeitem{position:relative;background:#fff;border:1px solid #ddd;border-radius:13px;padding:8px;text-align:center}.card{cursor:pointer}.card.sel{outline:3px solid #2563eb}.thumb{aspect-ratio:1;border-radius:50%;overflow:hidden;background:#f3f4f6}.thumb canvas{width:100%;height:100%;display:block}.num{font-weight:900;margin-top:5px}.boardname{font-size:10px;color:#6b7280}.badge{position:absolute;right:5px;top:5px;background:#2563eb;color:#fff;border-radius:50%;width:22px;height:22px;z-index:3;font-weight:900}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.card,.tradeitem{position:relative;background:#fff;border:1px solid #ddd;border-radius:13px;padding:8px;text-align:center}.card{cursor:pointer}.card.sel{outline:3px solid #2563eb}.thumb{aspect-ratio:1;border-radius:50%;overflow:visible;background:#f3f4f6}.thumb canvas{width:100%;height:100%;display:block}.num{font-weight:900;margin-top:5px}.boardname{font-size:10px;color:#6b7280}.badge{position:absolute;right:5px;top:5px;background:#2563eb;color:#fff;border-radius:50%;width:22px;height:22px;z-index:3;font-weight:900}
 #boardView{display:none}#boardView.active{display:block}.boardpicker{display:flex;gap:7px;align-items:center;margin-bottom:9px}.boardpicker button,.boardpicker select{border:1px solid #ddd;background:#fff;border-radius:9px;padding:10px;font-weight:800}.boardpicker select{flex:1}
 .boardviewport{width:100%;overflow:hidden;border-radius:12px;background:#ddd}.boardstage{position:relative;transform-origin:0 0}.boardstage img{width:100%;display:block;user-select:none;-webkit-user-drag:none}.hot{position:absolute;width:7.8%;aspect-ratio:1;transform:translate(-50%,-50%);border:0;border-radius:50%;background:transparent}.check{position:absolute;width:7.2%;aspect-ratio:1;transform:translate(-50%,-50%);border:4px solid #2563eb;border-radius:50%;pointer-events:none}.gone{position:absolute;width:7.2%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#000;pointer-events:none}
-.modal{position:fixed;inset:0;z-index:80;background:#0008;display:none;align-items:center;justify-content:center;padding:12px}.modal.open{display:flex}.box{position:relative;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;background:#fff;border-radius:16px;padding:18px}.close{position:absolute;right:10px;top:8px;border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:22px}.detailpic{width:220px;height:220px;margin:8px auto;border-radius:50%;overflow:hidden;background:#f3f4f6}.detailpic canvas{width:100%;height:100%}.wide{width:100%;border:0;border-radius:11px;padding:13px;margin-top:10px;font-size:15px;font-weight:900}.blue{background:#2563eb;color:#fff}.detailnav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.detailnav button{border:0;border-radius:9px;padding:11px;font-weight:800}.tradegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tradeitem{padding:6px}.tradeitem .boardname{font-size:9px}.tradeitem .num{font-size:13px}.tradeitem .remove{display:none}.remove{border:0;border-radius:8px;padding:7px;margin-top:6px}.empty{text-align:center;padding:30px;color:#6b7280}.guide{line-height:1.45}.classic{padding:12px;background:#f3f4f6;border-radius:10px}.verifyCard{background:#f3f4f6;border-radius:14px;padding:14px;text-align:center;margin:12px 0}.verifyPic{width:min(270px,75vw);aspect-ratio:1;margin:10px auto;border-radius:50%;overflow:hidden;background:#e5e7eb}.verifyPic canvas{width:100%;height:100%;display:block}.verifyActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.verifyActions button{border:0;border-radius:11px;padding:14px 8px;font-weight:900;font-size:15px}.verifyActions .keep{background:#e5e7eb;color:#111827}.verifyActions .last{background:#111827;color:#fff}.verifyTop{display:flex;justify-content:space-between;align-items:center;color:#6b7280;font-size:13px}.verifyBack{border:0;border-radius:9px;padding:9px 12px;font-weight:800;background:#e5e7eb}.verifySummary{background:#f3f4f6;border-radius:12px;padding:14px;line-height:1.55}
+.modal{position:fixed;inset:0;z-index:80;background:#0008;display:none;align-items:center;justify-content:center;padding:12px}.modal.open{display:flex}.box{position:relative;width:min(520px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow-y:auto;overflow-x:hidden;background:#fff;border-radius:16px;padding:18px}.close{position:absolute;right:10px;top:8px;border:0;background:#eee;border-radius:50%;width:34px;height:34px;font-size:22px}.detailpic{width:220px;height:220px;margin:8px auto;border-radius:50%;overflow:visible;background:#f3f4f6}.detailpic canvas{width:100%;height:100%}.wide{width:100%;border:0;border-radius:11px;padding:13px;margin-top:10px;font-size:15px;font-weight:900}.blue{background:#2563eb;color:#fff}.detailnav{display:grid;grid-template-columns:1fr 1fr;gap:8px}.detailnav button{border:0;border-radius:9px;padding:11px;font-weight:800}.tradegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.tradeitem{padding:6px}.tradeitem .boardname{font-size:9px}.tradeitem .num{font-size:13px}.tradeitem .remove{display:none}.remove{border:0;border-radius:8px;padding:7px;margin-top:6px}.empty{text-align:center;padding:30px;color:#6b7280}.guide{line-height:1.45}.classic{padding:12px;background:#f3f4f6;border-radius:10px}.verifyCard{background:#f3f4f6;border-radius:14px;padding:14px;text-align:center;margin:12px 0}.verifyPic{width:min(270px,75vw);aspect-ratio:1;margin:10px auto;border-radius:50%;overflow:visible;background:#e5e7eb}.verifyPic canvas{width:100%;height:100%;display:block}.verifyActions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.verifyActions button{border:0;border-radius:11px;padding:14px 8px;font-weight:900;font-size:15px}.verifyActions .keep{background:#e5e7eb;color:#111827}.verifyActions .last{background:#111827;color:#fff}.verifyTop{display:flex;justify-content:space-between;align-items:center;color:#6b7280;font-size:13px}.verifyBack{border:0;border-radius:9px;padding:9px 12px;font-weight:800;background:#e5e7eb}.verifySummary{background:#f3f4f6;border-radius:12px;padding:14px;line-height:1.55}
 @media(max-width:520px){.grid{grid-template-columns:repeat(3,1fr)}.tradegrid{grid-template-columns:repeat(3,1fr)}.title{font-size:22px}.nav{top:174px}}
 @media(min-width:700px){.tradegrid{grid-template-columns:repeat(4,1fr)}}
 </style></head><body>
-<header><div class="top"><div class="brand"><img class="logo" src="captrade-logo.png?v=41"><div><div><span class="title">CapTrade</span><span class="ver">v0.46</span></div><div class="sub">Kronkorkensammler-HH@gmx.de</div></div></div><div class="actions"><button id="tradeBtnTop">Tausch (0)</button><button id="shareBtn">Teilen</button><button id="helpBtn">?</button></div></div><input id="search" placeholder="Nr., Brett oder Kategorie suchen"></header>
+<header><div class="top"><div class="brand"><img class="logo" src="captrade-logo.png?v=41"><div><div><span class="title">CapTrade</span><span class="ver">v0.47</span></div><div class="sub">Kronkorkensammler-HH@gmx.de</div></div></div><div class="actions"><button id="tradeBtnTop">Tausch (0)</button><button id="shareBtn">Teilen</button><button id="helpBtn">?</button></div></div><input id="search" placeholder="Nr., Brett oder Kategorie suchen"></header>
 <div class="nav"><button id="listTab" class="on">Liste</button><button id="boardTab">Brett</button></div>
 <div class="mode"><span>Auswahl:</span><button id="normalBtn" class="on">Normal</button><button id="simpleBtn">Einfach</button></div>
 <main><section id="listView"><div class="info"><span id="count"></span><span>Alle Bretter</span></div><div id="grid" class="grid"></div></section>
@@ -37,7 +37,23 @@ function save(){localStorage.setItem(STORAGE_PREFIX+"selection",JSON.stringify(s
 // Photo-space crop parameters are individually fitted to each crown cap.
 // The extra margin preserves its serrated rim; nearby caps are clipped by
 // their shared boundary. All views use this one renderer.
-const neighbours=new Map(caps.map(c=>[c.number,caps.filter(n=>n.board===c.board&&n.number!==c.number&&Math.hypot(n.x-c.x,n.y-c.y)<2*(c.radius+9)+20)]));
+// Crop in the original photo's coordinate system. For caps at a photo edge,
+// leave additional clearance in the outward direction and centre the visible
+// part when the original photo itself ends inside the cap. Never stretch or
+// synthesise missing pixels. Interior crops remain exactly as before.
+function cropGeometry(c,b){
+  const r=c.radius,dist=[c.x,b.width-c.x,c.y,b.height-c.y];
+  const edge=dist.map(v=>v<r+9);
+  const atEdge=edge.some(Boolean);
+  const clearance=atEdge?Math.max(7,r*.13):3;
+  const D=atEdge?r+clearance+5:r+9;
+  const rim=r+3;
+  // Only shift for a truly truncated fitted rim, not merely missing padding.
+  const shiftX=(Math.max(0,rim-dist[0])-Math.max(0,rim-dist[1]))/2;
+  const shiftY=(Math.max(0,rim-dist[2])-Math.max(0,rim-dist[3]))/2;
+  return {r,D,edge,atEdge,clearance,shiftX,shiftY};
+}
+const neighbours=new Map(caps.map(c=>[c.number,caps.filter(n=>n.board===c.board&&n.number!==c.number&&Math.hypot(n.x-c.x,n.y-c.y)<2*(c.radius+16)+20)]));
 function draw(canvas,c,size=180){
   const im=images[c.board],b=BOARDS[c.board];
   canvas.width=canvas.height=size;
@@ -46,13 +62,28 @@ function draw(canvas,c,size=180){
     return;
   }
   const sx=im.naturalWidth/b.width,sy=im.naturalHeight/b.height;
-  const r=c.radius,D=r+9,unit=size/(2*D),ctx=canvas.getContext("2d");
+  const {r,D,edge,atEdge,clearance,shiftX,shiftY}=cropGeometry(c,b);
+  const unit=size/(2*D),ctx=canvas.getContext("2d");
   ctx.clearRect(0,0,size,size);
   ctx.save();
-  ctx.translate(size/2,size/2);
+  ctx.translate(size/2-shiftX*unit,size/2-shiftY*unit);
   ctx.scale(unit,unit);
-  ctx.beginPath();ctx.arc(0,0,r+3,0,Math.PI*2);ctx.clip();
-  // Clip only where an adjacent cap intrudes, never by a fixed shared radius.
+  ctx.beginPath();
+  if(!atEdge){
+    ctx.arc(0,0,r+3,0,Math.PI*2);
+  }else{
+    // At an image border the mask extends outward, instead of cutting through
+    // the remaining serrated edge. Interior-facing sides keep their old mask.
+    for(let i=0;i<180;i++){
+      const angle=i*Math.PI/90,dx=Math.cos(angle),dy=Math.sin(angle);
+      const outward=Math.max(0,edge[0]?-dx:0,edge[1]?dx:0,edge[2]?-dy:0,edge[3]?dy:0);
+      const R=r+3+(clearance-3)*Math.sqrt(outward);
+      if(i===0)ctx.moveTo(R*dx,R*dy);else ctx.lineTo(R*dx,R*dy);
+    }
+    ctx.closePath();
+  }
+  ctx.clip();
+  // Clip where adjacent caps intrude, avoiding unrelated rings on the sides.
   for(const n of neighbours.get(c.number)){
     const dx=n.x-c.x,dy=n.y-c.y,dist=Math.hypot(dx,dy);
     if(dist<1)continue;
@@ -65,7 +96,7 @@ function draw(canvas,c,size=180){
     ctx.lineTo(nx*(t-L)-ny*L,ny*(t-L)+nx*L);
     ctx.closePath();ctx.clip();
   }
-  // Restrict source to pixels that actually exist, including photographed edges.
+  // Draw only actual photograph pixels. The rest of the canvas stays neutral.
   const x0=Math.max(0,c.x-D),y0=Math.max(0,c.y-D),x1=Math.min(b.width,c.x+D),y1=Math.min(b.height,c.y+D);
   if(x1>x0&&y1>y0)ctx.drawImage(im,x0*sx,y0*sy,(x1-x0)*sx,(y1-y0)*sy,x0-c.x,y0-c.y,x1-x0,y1-y0);
   ctx.restore();
