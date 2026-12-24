@@ -26,7 +26,7 @@ main{max-width:920px;margin:auto;padding:12px}.info{display:flex;justify-content
 .partner-note{font-size:12px;color:#4b5563;margin:7px 0 0;line-height:1.35}
 .card.excluded .thumb{background:#000}.card.excluded .thumb canvas{visibility:hidden}
 .card.excluded .num,.card.excluded .boardname{color:#6b7280}
-.grid.swipe-enabled{touch-action:pan-y;user-select:none;-webkit-user-select:none}.boardstage{touch-action:pan-y}.boardstage.zoomed{touch-action:none}.boardstage.swipe-enabled{user-select:none;-webkit-user-select:none}
+.grid.swipe-enabled{touch-action:pan-y;user-select:none;-webkit-user-select:none;margin-inline:-12px;padding-inline:12px}.boardstage{touch-action:pan-y}.boardstage.zoomed{touch-action:none}.boardstage.swipe-enabled{user-select:none;-webkit-user-select:none}
 .excludedOverlay{position:absolute;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:#000;pointer-events:none}
 .incoming-banner{max-width:920px;margin:10px auto 0;padding:0 12px}
 .incoming-banner button{width:100%;border:0;border-radius:10px;background:#dbeafe;color:#1e40af;padding:12px;font-weight:800}
@@ -36,7 +36,7 @@ main{max-width:920px;margin:auto;padding:12px}.info{display:flex;justify-content
 .tradeitem[role=button]{cursor:pointer}
 .share-link{width:100%;padding:10px;border:1px solid #d1d5db;border-radius:8px;font-size:16px}
 </style></head><body>
-<header><div class="top"><div class="brand"><img class="logo" src="captrade-logo.png?v=41"><div><div><span class="title">CapTrade</span><span class="ver">v0.50</span></div><div class="sub">Kronkorkensammler-HH@gmx.de</div></div></div><div class="actions"><button id="tradeBtnTop">Tausch (0)</button><button id="shareBtn">Teilen</button><button id="helpBtn">?</button></div></div><input id="search" placeholder="Nr., Brett oder Kategorie suchen"></header>
+<header><div class="top"><div class="brand"><img class="logo" src="captrade-logo.png?v=41"><div><div><span class="title">CapTrade</span><span class="ver">v0.51</span></div><div class="sub">Kronkorkensammler-HH@gmx.de</div></div></div><div class="actions"><button id="tradeBtnTop">Tausch (0)</button><button id="shareBtn">Teilen</button><button id="helpBtn">?</button></div></div><input id="search" placeholder="Nr., Brett oder Kategorie suchen"></header>
 <div class="nav"><button id="listTab" class="on">Liste</button><button id="boardTab">Brett</button></div>
 <div class="mode" id="modeBar"><span>Auswahl:</span><button id="normalBtn" class="on">Normal</button><button id="simpleBtn">Einfach</button><button id="excludeBtn">Aussortieren</button></div>
 <div id="partnerBar" class="partnerbar" hidden><div id="partnerTools" class="partner-tools"><span class="partner-count" id="remainingCount"></span><button id="wantedOnlyBtn">Nur gewünschte anzeigen</button><button id="resetExcludeBtn">Zurücksetzen</button></div><p id="partnerNote" class="partner-note"></p></div><div id="incomingBanner" class="incoming-banner" hidden><button id="openIncomingBtn"></button></div>
@@ -291,30 +291,73 @@ function finishSweep(s){
  saveDraft();if(wantedOnly)renderList();updateCount();
 }
 function sweepDirection(dx,dy){
- if(Math.hypot(dx,dy)<9)return "pending";
- return Math.abs(dx)>Math.abs(dy)*1.2?"swipe":"vertical";
+ const x=Math.abs(dx),y=Math.abs(dy);
+ // Lock a slightly diagonal sideways drag early, before iOS starts scrolling.
+ // A deliberate vertical gesture still keeps native scrolling.
+ if(x>=4&&x>=y*.75)return "swipe";
+ if(y>=9&&y>x*1.4)return "vertical";
+ return "pending";
+}
+function boardHitAt(stage,x,y){
+ const r=stage.getBoundingClientRect(),b=BOARDS[currentBoard];
+ if(!r.width||!r.height||x<r.left||x>r.left+r.width||y<r.top||y>r.top+r.height)return null;
+ const px=(x-r.left)*b.width/r.width,py=(y-r.top)*b.height/r.height;
+ let best=null,dist=Infinity;
+ // Use the entire fitted cap, not just the smaller tap hotspot. This
+ // includes the visible part of caps touching the photograph's edges.
+ for(const c of caps){
+  if(c.board!==currentBoard)continue;
+  const d=Math.hypot(px-c.x,py-c.y)/c.radius;
+  if(d<=1.12&&d<dist){best=c;dist=d}
+ }
+ return best&&!isTraded(best)?best:null;
+}
+function listStartNearEdge(root,x,y){
+ const r=root.getBoundingClientRect();
+ if(x<r.left||x>r.left+r.width||y<r.top||y>r.top+r.height)return null;
+ // Only the horizontal edge or a narrow gap adjacent to a card counts.
+ // Never select a row from its vertical spacing or from the header.
+ let best=null,distance=11;
+ for(const el of root.querySelectorAll(".card")){
+  const q=el.getBoundingClientRect();
+  if(y<q.top+2||y>q.top+q.height-2)continue;
+  const d=Math.max(q.left-x,x-(q.left+q.width),0);
+  if(d<distance){distance=d;best=capByNumber.get(Number(el.dataset.cap))}
+ }
+ return best;
 }
 function setupGestures(){
  function setupSurface(root,board){
   let active=null,phase="idle",sweep=null,suppressUntil=0,zoom=null;
-  const hit=(x,y)=>{
-   const el=document.elementFromPoint(x,y),target=el?.closest(board?".hot[data-cap]":".card[data-cap]");
-   return target&&root.contains(target)?capByNumber.get(Number(target.dataset.cap)):null;
+  const hit=(x,y,atStart=false)=>{
+   const el=document.elementFromPoint(x,y);
+   if(!el||!root.contains(el))return null;
+   const target=el.closest(board?".hot[data-cap]":".card[data-cap]");
+   if(target&&root.contains(target))return capByNumber.get(Number(target.dataset.cap));
+   if(board)return boardHitAt(root,x,y);
+   return atStart?listStartNearEdge(root,x,y):null;
   };
   const cancelDefault=e=>{if(e.cancelable)e.preventDefault()};
   function begin(x,y,kind){
    active={x,y,kind,tx,ty};phase="pending";suppressUntil=0;
-   sweep=inverse()?newSweep(hit(x,y),x,y):null;
+   sweep=inverse()?newSweep(hit(x,y,true),x,y):null;
   }
   function advance(x,y,e){
    if(!active)return;
    const dx=x-active.x,dy=y-active.y;
    if(phase==="pending"){
     const d=sweepDirection(dx,dy);
-    if(d==="pending")return;
-    if(sweep&&d==="swipe")phase="swipe";
-    else if(board&&scale>1&&active.kind==="touch")phase="pan";
-    else phase="scroll";
+    if(sweep){
+     if(d==="pending")return;
+     if(d==="swipe"){
+      // Once the browser has claimed a native scroll, don't mark caps.
+      if(active.kind==="touch"&&!e.cancelable){phase="scroll";return}
+      phase="swipe";
+     }else phase=board&&scale>1&&active.kind==="touch"?"pan":"scroll";
+    }else{
+     if(Math.hypot(dx,dy)<9)return;
+     phase=board&&scale>1&&active.kind==="touch"?"pan":"scroll";
+    }
    }
    if(phase==="swipe"){
     cancelDefault(e);sweepTo(sweep,x,y,hit);
@@ -323,8 +366,14 @@ function setupGestures(){
    }
   }
   function end(e,force=false){
-   const handled=phase==="swipe"||phase==="pan"||phase==="pinch";
+   let handled=phase==="swipe"||phase==="pan"||phase==="pinch";
    if(phase==="swipe")finishSweep(sweep);
+   // A regular tap is handled by the existing button click. A tap at a
+   // cap's rim, outside its smaller hotspot, uses the same inverse action.
+   if(!force&&phase==="pending"&&sweep&&inverse()&&active?.kind==="touch"&&board){
+    const target=document.elementFromPoint(active.x,active.y)?.closest(".hot[data-cap]");
+    if(!target){changeSelection(sweep.start);handled=true}
+   }
    if(handled){suppressUntil=Date.now()+500;if(e&&!force)cancelDefault(e)}
    active=null;sweep=null;phase="idle";zoom=null;
   }
@@ -444,7 +493,7 @@ function renderVerifySummary(){
  };c.append(finish);
 }
 function makeLink(kind,ids){
- const u=new URL(location.pathname,location.origin);u.searchParams.set("v","050");
+ const u=new URL(location.pathname,location.origin);u.searchParams.set("v","051");
  if(kind==="partner"){u.searchParams.set("partner","1");u.searchParams.set("offer",Date.now().toString(36)+Math.random().toString(36).slice(2,7));if(ids.length)u.searchParams.set("gone",encodeIds(ids))}
  else{u.searchParams.set("trade",encodeIds(ids));u.searchParams.set("request",Date.now().toString(36)+Math.random().toString(36).slice(2,7))}
  return u.href
